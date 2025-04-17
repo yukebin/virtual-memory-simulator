@@ -1,6 +1,14 @@
 # MacOS
 .DS_Store
 
+# VS Code
+.vscode/
+.vscode-test/
+
+# Build
+/translate
+/build/
+
 # Prerequisites
 *.d
 
@@ -33,7 +41,6 @@
 
 # Executables
 *.exe
-*.out
 *.app
 *.i*86
 *.x86_64
