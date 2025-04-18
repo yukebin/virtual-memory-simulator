@@ -1,27 +1,47 @@
 #include <string.h>
-#include "frame_manager.h"
+#include <stdbool.h>
 #include "page_table.h"
 
+static bool handle_eviction_if_needed(frames_t *frames);
+static void update_page_table_entry(page_table_entry_t *entry, uint32_t frame_number);
+
 void 
-initialise_page_table(PageTableEntry *page_table) {
-    memset(page_table, 0, NUM_PAGES * sizeof(PageTableEntry));
+initialise_page_table(page_table_entry_t *page_table) {
+    memset(page_table, 0, NUM_PAGES * sizeof(page_table_entry_t));
 }
 
-PageMapStatus
-map_page(PageTableEntry *page_table, uint32_t page_number, int *frame_used) {
+paging_status_t
+map_page_to_frame(page_table_entry_t *page_table, uint32_t page_number, frames_t *frames) {
     if (page_table[page_number].present) {
         return PAGE_HIT;
     }
-    
-    /* Allocate a new frame for the page. */
-    int frame = allocate_next_free_frame(frame_used);
-    if (frame == -1) {
-        return NO_FREE_FRAMES;
-    }
-    
+
+    /* Handle eviction if necessary. */
+    bool evicted = handle_eviction_if_needed(frames);
+
+    /* Allocate a frame for the page. */
+    uint32_t frame_number = allocate_frame(frames, page_number);
+
     /* Update the page table entry. */
-    page_table[page_number].present = 1;
-    page_table[page_number].frame_number = frame;
-    
-    return PAGE_FAULT;
+    update_page_table_entry(&page_table[page_number], frame_number);
+
+    /* Return the appropriate status. */
+    return evicted ? NO_FREE_FRAMES : PAGE_FAULT;
+}
+
+/* Helper function to handle eviction if frames are full. */
+static bool 
+handle_eviction_if_needed(frames_t *frames) {
+    if (is_frames_full(frames)) {
+        evict_page(frames);
+        return true;
+    }
+    return false;
+}
+
+/* Helper function to update a page table entry. */
+static void 
+update_page_table_entry(page_table_entry_t *entry, uint32_t frame_number) {
+    entry->present = 1;
+    entry->frame_number = frame_number;
 }

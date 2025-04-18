@@ -14,3 +14,9 @@ print_task2_output(const AddressInfo *info, int page_fault, int frame_number, ui
     printf("page-number=%u,page-fault=%u,frame-number=%u,physical-address=%u\n",
         info->page_number, page_fault, frame_number, physical_address);
 }
+
+// void
+// print_task3_output(const AddressInfo *info, int page_fault, int frame_number, uint32_t physical_address) {
+//     printf("evicted-page=%u,freed-frame=%u\n",
+//         info->page_number, page_fault, frame_number, physical_address);
+// }
