@@ -11,6 +11,6 @@ print_task1_output(const AddressInfo *info) {
 
 void
 print_task2_output(const AddressInfo *info, int page_fault, int frame_number, uint32_t physical_address) {
-    printf("page-number=%u,page-fault=%u,frame_number=%u,physical-address=%u\n",
+    printf("page-number=%u,page-fault=%u,frame-number=%u,physical-address=%u\n",
         info->page_number, page_fault, frame_number, physical_address);
 }
