@@ -29,9 +29,10 @@ uint32_t
 allocate_frame(frames_t *frames, uint32_t page_number) {
     assert(!is_frames_full(frames));
     
+    uint32_t frame = frames->tail;
     frames->frame_page_map[frames->tail] = page_number;
     frames->tail = (frames->tail + 1) % NUM_FRAMES;
     frames->size++;
     
-    return frames->tail - 1; // Return the allocated frame number
+    return frame; // Return the allocated frame number
 }

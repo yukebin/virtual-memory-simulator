@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include "page_table.h"
 
-static bool handle_eviction_if_needed(frames_t *frames);
+static bool handle_eviction_if_needed(page_table_entry_t *page_table, frames_t *frames);
 static void update_page_table_entry(page_table_entry_t *entry, uint32_t frame_number);
 
 void 
@@ -17,7 +17,7 @@ map_page_to_frame(page_table_entry_t *page_table, uint32_t page_number, frames_t
     }
 
     /* Handle eviction if necessary. */
-    bool evicted = handle_eviction_if_needed(frames);
+    bool evicted = handle_eviction_if_needed(page_table, frames);
 
     /* Allocate a frame for the page. */
     uint32_t frame_number = allocate_frame(frames, page_number);
@@ -31,9 +31,10 @@ map_page_to_frame(page_table_entry_t *page_table, uint32_t page_number, frames_t
 
 /* Helper function to handle eviction if frames are full. */
 static bool 
-handle_eviction_if_needed(frames_t *frames) {
+handle_eviction_if_needed(page_table_entry_t *page_table, frames_t *frames) {
     if (is_frames_full(frames)) {
-        evict_page(frames);
+        uint32_t evicted_page = evict_page(frames);
+        page_table[evicted_page].present = 0;
         return true;
     }
     return false;
