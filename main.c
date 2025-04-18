@@ -8,7 +8,7 @@
 #include "task3.h"
 #include "task4.h"
 
-typedef void (*task_func)(void);
+typedef void (*task_func)(char *file_name);
 
 typedef struct {
     const char *name;
@@ -19,6 +19,7 @@ int
 main(int argc, char *argv[]) {
     assert(argc == 5);
 
+    char *file_name = argv[2];
     char *task_name = argv[4];
 
     Task tasks[] = {
@@ -31,7 +32,7 @@ main(int argc, char *argv[]) {
     size_t task_count = sizeof(tasks) / sizeof(Task);
     for (size_t i = 0; i < task_count; i++) {
         if (strcmp(task_name, tasks[i].name) == 0) {
-            tasks[i].run();
+            tasks[i].run(file_name);
             return EXIT_SUCCESS;
         }
     }
