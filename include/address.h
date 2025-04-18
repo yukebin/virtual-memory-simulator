@@ -13,4 +13,7 @@ typedef struct {
 /* Function to parse a logical address into page number and offset. */
 AddressInfo get_address_info(uint32_t logical_address);
 
+/* Function to translate logical to physical address. */
+uint32_t translate_logical_to_physical(AddressInfo logical_address, uint32_t frame_number);
+
 #endif

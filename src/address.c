@@ -15,3 +15,8 @@ get_address_info(uint32_t logical_address) {
     info.offset = masked & OFFSET_MASK;
     return info;
 }
+
+uint32_t
+translate_logical_to_physical(AddressInfo logical_address, uint32_t frame_number) {
+    return (frame_number << OFFSET_BITS) | logical_address.offset;
+}

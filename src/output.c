@@ -10,8 +10,7 @@ print_task1_output(const AddressInfo *info) {
 }
 
 void
-print_task2_output(const AddressInfo *info, int page_fault, PageTableEntry *page_entry) {
-    int32_t physical_address = page_entry->frame_number * FRAME_SIZE + info->offset;
+print_task2_output(const AddressInfo *info, int page_fault, int frame_number, uint32_t physical_address) {
     printf("page-number=%u,page-fault=%u,frame_number=%u,physical-address=%u\n",
-        info->page_number, page_fault, page_entry->frame_number, physical_address);
+        info->page_number, page_fault, frame_number, physical_address);
 }
