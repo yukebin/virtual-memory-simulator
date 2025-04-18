@@ -20,7 +20,7 @@ void run_task2(char *file_name) {
         AddressInfo info = get_address_info(logical_address);
         print_task1_output(&info);
         
-        int page_fault = fetch_page_frame(page_table, info.page_number, frame_used);
+        int page_fault = map_page(page_table, info.page_number, frame_used);
         uint32_t physical_address = translate_logical_to_physical(info, page_table[info.page_number].frame_number);
         
         print_task2_output(&info, page_fault, 

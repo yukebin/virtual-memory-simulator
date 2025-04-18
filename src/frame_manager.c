@@ -8,6 +8,6 @@ allocate_next_free_frame(int *frame_used) {
             return i;          // Return the index of the allocated frame
         }
     }
-    
-    return NO_FREE_FRAMES;
+
+    return -1; // No free frames available
 }
