@@ -1,8 +1,16 @@
+# Directory structure
+# - tasks/: contains taskX.c implementations
+# - build/: contains object files and the final executable
+# - cases/: contains test cases
+# - src/:   contains shared module implementations
+# - include/: contains shared .h files
+
 EXE = translate
 CC = clang
-CFLAGS = -Wall -Wextra -Werror -Wno-newline-eof -Wno-unused-parameter -pedantic -std=c11 -O3 -ferror-limit=1 -Itasks
+CFLAGS = -Wall -Wextra -Werror -Wno-newline-eof -Wno-unused-parameter -pedantic -std=c11 -O3 -ferror-limit=1 -Itasks -Iinclude
 LDFLAGS = -lm
 
+# Automatically find all .c files
 SRC := $(shell find . -name '*.c')
 OBJ := $(patsubst %.c, build/%.o, $(SRC))
 
