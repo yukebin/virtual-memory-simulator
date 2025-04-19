@@ -21,7 +21,7 @@ run_task2(char *file_name) {
 
     uint32_t logical_address;
     while (fscanf(file_pointer, "%u", &logical_address) == 1) {
-        AddressInfo info = get_address_info(logical_address);
+        address_info_t info = get_address_info(logical_address);
         print_task1_output(&info);
         
         paging_status_t page_fault = map_page_to_frame(page_table, info.page_number, &frames);

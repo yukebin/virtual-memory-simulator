@@ -3,13 +3,13 @@
 #include "output.h"
 
 void 
-print_task1_output(const AddressInfo *info) {
+print_task1_output(const address_info_t *info) {
     printf("logical-address=%u,page-number=%u,offset=%u\n",
            info->logical_address, info->page_number, info->offset);
 }
 
 void
-print_task2_output(const AddressInfo *info, int page_fault, 
+print_task2_output(const address_info_t *info, int page_fault, 
         uint32_t frame_number, uint32_t physical_address) {
     printf("page-number=%u,page-fault=%u,frame-number=%u,physical-address=%u\n",
         info->page_number, page_fault, frame_number, physical_address);

@@ -6,10 +6,10 @@
 #define OFFSET_MASK  ((1 << OFFSET_BITS) - 1)   // 0xFFF
 #define PAGE_MASK    ((1 << 10) - 1)            // 0x3FF
 
-AddressInfo 
+address_info_t 
 get_address_info(uint32_t logical_address) {
     uint32_t masked = logical_address & LOGICAL_MASK;
-    AddressInfo info;
+    address_info_t info;
     info.logical_address = logical_address;
     info.page_number = (masked >> OFFSET_BITS) & PAGE_MASK; // PAGE_MASK is for safe shifting
     info.offset = masked & OFFSET_MASK;
@@ -17,6 +17,6 @@ get_address_info(uint32_t logical_address) {
 }
 
 uint32_t
-translate_logical_to_physical(AddressInfo logical_address, uint32_t frame_number) {
+translate_logical_to_physical(address_info_t logical_address, uint32_t frame_number) {
     return (frame_number << OFFSET_BITS) | logical_address.offset;
 }
