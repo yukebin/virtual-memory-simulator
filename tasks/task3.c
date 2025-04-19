@@ -7,7 +7,7 @@
 #include "page_table.h"
 #include "frame_manager.h"
 #include "output.h"
-#include "task2.h"
+#include "task3.h"
 
 void run_task3(char *file_name) {
     FILE *file_pointer = fopen(file_name, "r");

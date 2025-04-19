@@ -2,8 +2,6 @@
 #define OUTPUT_H
 
 #include "address.h"
-#include "page_table.h"
-#include "memory.h"
 
 void print_task1_output(const AddressInfo *info);
 
