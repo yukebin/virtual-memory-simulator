@@ -7,14 +7,16 @@
 
 EXE = translate
 CC = clang
-CFLAGS = -Wall -Wextra -Werror -Wno-newline-eof -Wno-unused-parameter -pedantic -std=c11 -O3 -ferror-limit=1 -Itasks -Iinclude
+
+WARN_FLAGS = -Wall -Wextra -Werror -pedantic
+CFLAGS = $(WARN_FLAGS) -std=c11 -O3 -ferror-limit=1 \
+         -Wno-newline-eof -Wno-unused-parameter -Itasks -Iinclude
 LDFLAGS = -lm
 
-# Automatically find all .c files
 SRC := $(shell find . -name '*.c')
 OBJ := $(patsubst %.c, build/%.o, $(SRC))
 
-.PHONY: all build clean run format
+.PHONY: all build clean run format test
 
 all: build
 
@@ -24,7 +26,6 @@ $(EXE): $(OBJ)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
-# Pattern rule: .c -> build/.o
 build/%.o: %.c
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -35,5 +36,8 @@ clean:
 run: build
 	./$(EXE)
 
+test: clean build
+	./$(EXE) -f cases/task1/spec.txt -t task1
+
 format:
-	find . -name "*.c" -o -name "*.h" | xargs clang-format -style=file -i./translate -f cases/task1/spec.txt -t task1
+	find . -name "*.c" -o -name "*.h" | xargs clang-format -style=file -i
