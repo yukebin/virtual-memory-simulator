@@ -21,7 +21,7 @@ typedef struct {
 
 void initialise_tlb(tlb_t *tlb);
 bool tlb_lookup(tlb_t *tlb, uint32_t page_number, uint32_t *frame_number);
-void tlb_insert(tlb_t *tlb, uint32_t page_number, uint32_t frame_number);
+uint32_t tlb_insert(tlb_t *tlb, uint32_t page_number, uint32_t frame_number);
 bool tlb_flush_page(tlb_t *tlb, uint32_t page_number);
 
 #endif

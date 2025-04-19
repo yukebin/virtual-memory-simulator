@@ -6,7 +6,8 @@
 #include "output.h"
 #include "task1.h"
 
-void run_task1(char *file_name) {
+void 
+run_task1(char *file_name) {
     FILE *file_pointer = fopen(file_name, "r");
     assert(file_pointer);
 
