@@ -1,6 +1,5 @@
 #include <assert.h>
 #include "frame_manager.h"
-#include "page_table.h"
 
 void
 initialise_frames(frames_t *frames) {

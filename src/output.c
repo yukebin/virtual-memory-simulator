@@ -1,6 +1,5 @@
 #include <stdint.h>
 #include <stdio.h>
-#include "frame_manager.h"
 #include "output.h"
 
 void 
