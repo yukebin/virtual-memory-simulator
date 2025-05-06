@@ -20,3 +20,7 @@ COMP30023 2025 - Project 1
 ./translate -f cases/task2/3page.txt -t task4 | diff - cases/task4/3page.out
 ./translate -f cases/task4/lru.txt -t task4 | diff - cases/task4/lru.out
 ./translate -f cases/task3/spec2.txt -t task4 | diff - cases/task4/spec2.out
+
+
+./translate -f cases.hidden/task4/🅒🅞🅜🅟❸⓿⓿❷❸\/1000.txt -t task4 | diff - cases.hidden/task4/🅒🅞🅜🅟❸⓿⓿❷❸\/1000.out
+./translate -f cases.hidden/task4/comp30023/1000.txt -t task4 | diff - cases.hidden/task4/comp30023/1000.out
