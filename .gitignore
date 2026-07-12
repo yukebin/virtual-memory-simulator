@@ -8,6 +8,7 @@
 # Build
 /translate
 /build/
+/about/
 
 # Prerequisites
 *.d
