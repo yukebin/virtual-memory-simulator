@@ -23,13 +23,13 @@ This is a teaching and verification tool. It does not model disk backing store, 
            │
            ▼
     ┌──────────────┐     hit      ┌─────────────────┐
-    │     TLB      │─────────────►│ Physical address │
+    │     TLB      │─────────────►│Physical address │
     │  (32 entries)│              └─────────────────┘
     └──────┬───────┘
        miss│
            ▼
     ┌──────────────┐   present    ┌─────────────────┐
-    │  Page table  │─────────────►│ Physical address │
+    │  Page table  │─────────────►│Physical address │
     │ (1024 pages) │              └─────────────────┘
     └──────┬───────┘
        miss│ (page fault)
@@ -490,23 +490,3 @@ for txt in cases.hidden/*/*.txt; do
   [ -f "$out" ] && ./translate -f "$txt" -t "$task" | diff -q - "$out" && echo "PASS $txt"
 done
 ```
-
-### Debugging a Failing Test
-
-```bash
-# See only the first difference
-./translate -f cases/task3/spec2.txt -t task3 | diff - cases/task3/spec2.out | head -20
-
-# Save your output for inspection
-./translate -f cases/task3/spec2.txt -t task3 > /tmp/my.out
-diff cases/task3/spec2.out /tmp/my.out
-```
-
-Look for:
-
-- Wrong line **ordering** (transcript order is strict)
-- Missing or extra lines (e.g. forgetting `evicted-page` or printing it on a TLB hit)
-- Wrong `page-fault` value (1 on first access, 0 on repeat)
-- Wrong frame number (must use lowest free frame; FIFO must evict oldest)
-- Wrong TLB LRU victim (`tlb-remove` must be the least-recently-used entry)
-- Upper-bit masking errors (compare `spec-mask` output carefully)
